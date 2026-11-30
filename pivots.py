@@ -42,7 +42,12 @@ Tighten or loosen from the journal, not from this table.
 """
 from tools import screener
 
-atr = screener.atr
+
+def atr(bars, n=14):
+    """Wilder ATR, owned by trading-tools. Looked up at call time so importing this
+    module never requires the trading-tools checkout — tools.py raises its guided
+    error only when bars are actually needed."""
+    return screener.atr(bars, n)
 
 
 def _pivots(bars, is_high, lookback, confirm, prom_mult, standout_atr, n):

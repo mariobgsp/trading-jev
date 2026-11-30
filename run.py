@@ -123,7 +123,7 @@ def ask_decider(session, passed, top, backend=None):
         # The plan comes first: the decider is asked whether the stop defines the risk, so it has
         # to be shown the stop. Pure arithmetic over bars we already hold, so it costs nothing.
         try:
-            plan = screener_plan(code)
+            plan = screen.entry_plan(code)
         except Exception as e:  # noqa: BLE001
             plan = None
             print(f"  {code}: no entry plan ({type(e).__name__})")
@@ -152,12 +152,6 @@ def ask_decider(session, passed, top, backend=None):
               f"conv={answers['conviction']['score']:.1f} risk={answers['risk']['choice']:6} "
               f"{'entry ' + str(plan['entry']) if plan else ''}")
     return decided
-
-
-def screener_plan(code):
-    """The YES branch's entry plan. Already implemented in trading-tools: stop 1.5xATR, TP1 1R,
-    TP2 2R. The decider never computes this — it cannot return a price."""
-    return screen.entry_plan(code)
 
 
 def forward_perf(bars, session, horizons=(5, 10, 20)):
