@@ -102,8 +102,7 @@ def forward_plan(bars, cut, plan):
 def plan_asof(bars):
     """The entry plan as it would have been on that date. Pure arithmetic on the sliced bars,
     so nothing from after the session can leak in. screen.entry_plan() would use today's bars."""
-    from tools import screener
-    return screener.plan(bars)
+    return tools.screener.plan(bars)
 
 
 def session_dates(count, end=None, step=7):

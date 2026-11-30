@@ -36,7 +36,7 @@ import os
 
 import market
 from pivots import breakout, hh_breakout, lower_low
-from tools import screener
+from tools import bars_for, screener
 
 # The setup. One structural event off a significant high; the pivot rule is what makes it mean
 # something. Measured: 4.8% of the flow-qualified pool, and requiring more than this returns ~0.
@@ -51,8 +51,6 @@ RANKED = ("obv_rising", "macd_cross_bull", "hh_from_last_h", "rsi_bull_divergenc
 # 20260925, 10 were above it, and the gate-clearing names run 3-10bn — momentum breakouts
 # concentrate in liquid names, so this barely cuts the shortlist while removing the trap.
 LIQUID_MIN_ADV = 1.0e9
-# Confirmation and context. Ranked, not required — see the module docstring for the measurement.
-RANKED = ("obv_rising", "macd_cross_bull", "hh_from_last_h", "rsi_bull_divergence")
 
 # A breakout must expand to count as conviction, not just cross a line.
 EXPAND_RANGE = 1.5
@@ -219,7 +217,6 @@ def entry_plan(code):
     to withhold it from the decision and let the prose fall back to a placeholder. The decider
     still never computes a price itself — it only reads this one.
     """
-    from tools import bars_for
     bars = bars_for(code)
     plan = screener.plan(bars)
     return _tradeable_plan(plan, bars)
@@ -295,7 +292,6 @@ def candidate_state(code, verdict, plan=None):
 
 def selfcheck(code="BBRI"):
     """One real cached ticker, assert the shape. Returns the verdict so a caller can print it."""
-    from tools import bars_for
     bars = bars_for(code)
     v = evaluate(code, bars, index_bars=None, flow=None)
     assert v is not None, f"{code} produced no verdict"

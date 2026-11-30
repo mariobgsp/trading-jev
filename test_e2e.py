@@ -77,7 +77,17 @@ def setUpModule():
 
     Hermetic on purpose: some of these tests start real scans, and a clamped scan writes a scan
     row with complete=0, which would overwrite the real completeness record and flip every
-    watchlisted name to EXCLUDED. A test suite must not be able to do that to your data."""
+    watchlisted name to EXCLUDED. A test suite must not be able to do that to your data.
+
+    The whole app — indicators, fetcher, entry plan — is borrowed from the trading-tools
+    checkout beside this repo (or TRADING_TOOLS_DIR). Without it the server cannot boot,
+    so the suite skips loudly instead of failing on 52 import errors."""
+    try:
+        import tools  # noqa: F401
+        tools.screener.fetch  # noqa: B018 - touch a real attr: without the checkout
+        # this is a placeholder that raises the guided error on first use
+    except RuntimeError as e:
+        raise unittest.SkipTest(str(e)) from None
     global BASE, _proc, _tmpdb
     port = _free_port()
     BASE = f"http://127.0.0.1:{port}"

@@ -18,9 +18,13 @@ were. This file is how to run it.
   `pip install` step and no `requirements.txt`, because there is nothing to install.
 - **Network access** to `idx.co.id` (universe, suspended list, foreign flow) and Yahoo Finance
   (OHLCV).
-- **The `trading-tools` repo** beside this one, at `~/Projects/trading-tools`. This project
-  borrows its verified indicators, its Yahoo fetcher and its entry plan rather than
-  reimplementing them. If yours lives elsewhere, set `TRADING_TOOLS_DIR`.
+- **The `trading-tools` repo** beside this one, at `~/Projects/trading-tools` (expected
+  layout: `ihsg-screener/ihsg_screener.py` plus its `common/` helper package inside that
+  checkout). This project borrows its verified indicators, its Yahoo fetcher and its
+  entry plan rather than reimplementing them. If yours lives elsewhere, set
+  `TRADING_TOOLS_DIR`. Without the checkout, anything that needs bars fails fast with
+  that fix attached, and `test_e2e.py` skips (exit 0, reason printed) instead of
+  erroring on import.
 - **A credential for the decision endpoint.** Nothing about the provider is written down here:
   the key, the endpoint URL and the model id all live in `.env`. The structured model is only
   served on its own endpoint, not on the provider's chat-shaped one, so an endpoint that works
